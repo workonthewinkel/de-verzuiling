@@ -582,7 +582,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; }
 }
 .price-table td { position: relative; }
 .price-table :is(th, td):first-child {
-  width: 12.5rem;
+  width: 14rem;
   position: sticky;
   left: 0;
   z-index: 1;
@@ -611,7 +611,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; }
   text-decoration-thickness: 1px;
 }
 .price-table thead a:hover { text-decoration-line: underline; text-decoration-thickness: 2px; }
-.price-product {
+.price-table tbody th[class*="tone-"] { color: var(--tone-ink); }
+.price-col {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -663,27 +664,82 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; }
   font: 700 clamp(1.45rem, 2.2vw, 2.15rem)/1 var(--display);
   letter-spacing: 0;
 }
-.prices-head a {
-  font-weight: 700;
-  text-underline-offset: .2em;
-  text-decoration-thickness: 1px;
+.price-vat {
+  margin: 0 0 clamp(22px, 3vw, 36px);
+  font: 700 clamp(1.05rem, 1.5vw, 1.35rem)/1.3 var(--display);
+  letter-spacing: -.02em;
 }
-.prices-head a:hover { text-decoration-thickness: 2px; }
-.startup {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
-  padding: clamp(18px, 2.2vw, 28px) clamp(16px, 2vw, 28px);
+.price-lead,
+.price-follow {
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.price-lead { margin: -2px 0 14px; }
+.price-follow { margin-top: 14px; }
+.price-example {
+  margin-top: clamp(18px, 2.4vw, 28px);
+  padding: clamp(18px, 2.4vw, 32px);
+  border: 1px solid var(--ink);
+  background: var(--neutral-pale);
+}
+.price-example h3 {
+  max-width: 16em;
+  font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+.price-example p {
+  max-width: 68ch;
+  margin-top: 12px;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.price-quote {
+  margin: clamp(16px, 2vw, 22px) 0 0;
+  padding-left: 16px;
+  border-left: 6px solid var(--koopman);
+}
+.price-quote blockquote { margin: 0; }
+.price-quote .eyebrow { margin-bottom: 8px; }
+.price-quote p {
+  max-width: 46ch;
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+.price-options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   border: 1px solid var(--ink);
   border-top-width: 6px;
 }
-.startup p:not(.price) {
-  max-width: 42ch;
-  font-size: 1.125rem;
+.price-options li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 28px;
+  align-items: center;
+  padding: clamp(16px, 2vw, 26px) clamp(16px, 2vw, 28px);
+}
+.price-options li + li { border-top: 1px solid var(--ink); }
+.price-options h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.65rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+.price-options li p:not(.price) {
+  max-width: 62ch;
+  margin-top: 6px;
   line-height: 1.5;
 }
-.startup .price { text-align: right; }
+.price-options .price { text-align: right; white-space: nowrap; }
+.price-options .price a {
+  color: inherit;
+  text-underline-offset: .12em;
+  text-decoration-thickness: 1px;
+}
+.price-options .price a:hover { text-decoration-thickness: 2px; }
+.price-table td .text-link { color: var(--tone-ink); }
 
 .cta {
   background: var(--tone);
@@ -892,7 +948,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; }
     gap: 14px;
     box-shadow: inset 4px 0 0 var(--tone);
   }
-  .price-product {
+  .price-col {
     position: static;
     width: auto;
     height: auto;
@@ -904,14 +960,17 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; }
     min-width: 0;
     font: 700 1.15rem/1.1 var(--display);
     letter-spacing: -.03em;
-    color: var(--tone-ink);
+    color: var(--ink);
   }
+  .price-col.tone-koopman,
+  .price-col.tone-wijsneus,
+  .price-col.tone-blikvanger { color: var(--tone-ink); }
   .price-values { flex: 0 0 auto; text-align: right; }
   .price-table .price, .price-empty { font-size: 1.4rem; }
   .price-table .price { white-space: nowrap; }
   .examples .price { white-space: normal; font-size: 1.35rem; }
-  .startup { align-items: flex-start; flex-direction: column; }
-  .startup .price { text-align: left; }
+  .price-options li { grid-template-columns: 1fr; align-items: start; }
+  .price-options .price { text-align: left; }
   .examples li + li { border-left: 0; border-top: 1px solid var(--ink); }
   .footer-inner { align-items: start; }
 }
