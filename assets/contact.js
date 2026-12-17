@@ -6,11 +6,11 @@ const status = document.querySelector("#formulierstatus");
 const title = document.querySelector("#formuliertitel");
 const submitButton = form.querySelector("[type=submit]");
 const topics = {
-  koopman: "De Koopman · Bestellen en afhalen",
-  bestellen: "De Koopman · Bestellen en afhalen",
-  afhalen: "De Koopman · Bestellen en afhalen",
-  wijsneus: "De Wijsneus · Informatie en navigatie",
-  blikvanger: "De Blikvanger · Entertainment en interactie",
+  koopman: "De Koopman - Bestellen en afhalen",
+  bestellen: "De Koopman - Bestellen en afhalen",
+  afhalen: "De Koopman - Bestellen en afhalen",
+  wijsneus: "De Wijsneus - Informatie en navigatie",
+  blikvanger: "De Blikvanger - Entertainment en interactie",
   anders: "Een ander idee",
 };
 const requestedTopic = topics[new URLSearchParams(location.search).get("zuil")];
