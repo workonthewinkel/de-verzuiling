@@ -6,7 +6,9 @@
   <meta name="description" content="Bespreek je plan met De Verzuiling. We maken zuilen voor bestellen en afhalen, informatie en navigatie, en entertainment op locatie.">
   <title>Contact | De Verzuiling</title>
   <link rel="icon" href="assets/beeldmerk.png" type="image/png">
-  <link rel="preload" href="assets/space-grotesk-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/contact.js" defer></script>
 </head>
@@ -38,50 +40,70 @@
         </svg>
       </a>
       <nav class="navigation" aria-label="Hoofdnavigatie">
-        <a href="index.html" class="nav-persona tone-koopman">De Koopman</a>
+        <a href="de-koopman.html" class="nav-persona tone-koopman">De Koopman</a>
         <a href="de-wijsneus.html" class="nav-persona tone-wijsneus">De Wijsneus</a>
         <a href="de-blikvanger.html" class="nav-persona tone-blikvanger">De Blikvanger</a>
+        <a href="prijzen.html">Prijzen</a>
         <a href="contact.html" class="button button--outline" aria-current="page">Contact</a>
       </nav>
     </div>
   </header>
   <main id="inhoud">
-<div class="wrap contact">
-  <section class="contact-copy" aria-labelledby="paginatitel">
-    <p class="eyebrow">Contact opnemen</p>
-    <h1 id="paginatitel"><span>Alle zuilen</span> <span class="accent">bijzetten?</span></h1>
-    <p>Vertel ons waar de zuil komt te staan en wat bezoekers er moeten kunnen doen.</p>
-    <a class="text-link direct-contact" id="contactadres" href="mailto:luc@workonthewinkel.nl">luc@workonthewinkel.nl</a>
-  </section>
-  <form class="contact-form" id="contactformulier" aria-labelledby="formuliertitel" hidden>
-    <h2 id="formuliertitel">Vertel over je plan.</h2>
-    <div class="form-grid">
-      <label>Je naam
-        <input name="naam" autocomplete="name" maxlength="120" required>
-      </label>
-      <label>Bedrijf (optioneel)
-        <input name="bedrijf" autocomplete="organization" maxlength="120">
-      </label>
-      <label class="form-wide">Waar gaat het over?
-        <select name="zuil">
-          <option value="koopman">De Koopman · Bestellen en afhalen</option>
-          <option value="wijsneus">De Wijsneus · Informatie en navigatie</option>
-          <option value="blikvanger">De Blikvanger · Entertainment en interactie</option>
-          <option value="anders" selected>Een ander idee</option>
-        </select>
-      </label>
-      <label class="form-wide">Je bericht
-        <textarea name="bericht" rows="5" maxlength="2000" required></textarea>
-      </label>
-    </div>
-    <button class="button" type="submit" aria-describedby="mailuitleg">Open e-mailconcept</button>
-    <p class="form-note" id="mailuitleg">Je e-mailapp opent een concept dat je zelf kunt versturen.</p>
-    <p class="form-note" id="mailhulp" hidden>
-      Werkt dat niet? <button class="copy-draft" type="button">Kopieer je bericht</button> en plak het in je webmail.
-    </p>
-    <p class="form-note" id="mailstatus" role="status" hidden></p>
-  </form>
-</div>
+    <section class="home-banner contact-banner" aria-labelledby="paginatitel">
+      <img class="home-banner-photo" src="assets/contact-banner.webp" alt="Twee mannen bekijken een kaart naast een bestelzuil op de dijk, met een molen verderop." width="1774" height="887">
+      <div class="home-banner-copy">
+        <h1 id="paginatitel"><span>Alle zuilen</span> <span>bijzetten?</span></h1>
+        <p>Vertel ons waar de zuil komt te staan en wat bezoekers er moeten kunnen doen.</p>
+      </div>
+    </section>
+    <section class="wrap contact" aria-labelledby="contacttitel">
+      <div class="contact-copy">
+        <h2 id="contacttitel">Soms is contact fijner dan zelfservice</h2>
+        <p>Waar kunnen we je mee helpen? Zoek je een offerte? Een brainstormsessie? Of wil je gewoon een lijst met zuil-woordgrappen? Neem contact met ons op!</p>
+        <address class="contact-naw">
+          <p>De Verzuiling<br>Gasstraat Oost 28B,<br>5349 AV Oss</p>
+          <p><a href="mailto:info@deverzuiling.nl">info@deverzuiling.nl</a></p>
+          <p>
+            <a href="tel:+31653711248">06 53 71 12 48</a> (Luc)<br>
+            <a href="tel:+31634666365">06 34 66 63 65</a> (Remy)
+          </p>
+        </address>
+      </div>
+      <form class="contact-form" id="contactformulier" name="contact" method="POST" action="/contact.html?verstuurd" data-netlify="true" netlify-honeypot="bot-field" aria-labelledby="formuliertitel">
+        <input type="hidden" name="form-name" value="contact">
+        <p hidden>
+          <label>Niet invullen <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+        </p>
+        <h2 id="formuliertitel" tabindex="-1">Vertel over je plan.</h2>
+        <div class="form-fields">
+          <div class="form-grid">
+            <label>Je naam
+              <input name="naam" autocomplete="name" maxlength="120" required>
+            </label>
+            <label>Je e-mail
+              <input name="email" type="email" autocomplete="email" maxlength="160" required>
+            </label>
+            <label class="form-wide">Bedrijf (optioneel)
+              <input name="bedrijf" autocomplete="organization" maxlength="120">
+            </label>
+            <label class="form-wide">Waar gaat het over?
+              <select name="zuil">
+                <option value="De Koopman · Bestellen en afhalen">De Koopman · Bestellen en afhalen</option>
+                <option value="De Wijsneus · Informatie en navigatie">De Wijsneus · Informatie en navigatie</option>
+                <option value="De Blikvanger · Entertainment en interactie">De Blikvanger · Entertainment en interactie</option>
+                <option value="Een ander idee" selected>Een ander idee</option>
+              </select>
+            </label>
+            <label class="form-wide">Je bericht
+              <textarea name="bericht" rows="5" maxlength="2000" required></textarea>
+            </label>
+          </div>
+          <button class="button" type="submit">Verstuur bericht</button>
+          <p class="form-note" id="formulierstatus" role="status" hidden></p>
+        </div>
+        <p class="form-success" id="formulierontvangen" role="status" hidden>Verstuurd. We nemen contact met je op.</p>
+      </form>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
@@ -91,12 +113,13 @@
           <use href="#de-verzuiling-woordmerk"/>
         </svg>
         </a>
-        <p>Grootverzuilers voor winkels en evenementen.</p>
+        <p>© Grootverzuilers voor winkels en evenementen. Sedert 2026</p>
       </div>
       <nav class="footer-nav" aria-label="Footernavigatie">
-        <a href="index.html" class="nav-persona tone-koopman">De Koopman</a>
+        <a href="de-koopman.html" class="nav-persona tone-koopman">De Koopman</a>
         <a href="de-wijsneus.html" class="nav-persona tone-wijsneus">De Wijsneus</a>
         <a href="de-blikvanger.html" class="nav-persona tone-blikvanger">De Blikvanger</a>
+        <a href="prijzen.html">Prijzen</a>
         <a href="contact.html" aria-current="page">Contact</a>
       </nav>
     </div>

@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="De Koopman neemt bestellingen op en meldt afhaalklanten aan. Een selfservicezuil die aansluit op de orderverwerking van je winkel.">
-  <title>De Koopman | De Verzuiling</title>
+  <meta name="description" content="Bij De Verzuiling maken we zelfservice mooi, fijn, makkelijk en leuk. Zuilen voor winkels, beurzen en evenementen.">
+  <title>De Verzuiling</title>
   <link rel="icon" href="assets/beeldmerk.png" type="image/png">
-  <link rel="preload" href="assets/space-grotesk-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
 
 </head>
-<body class="theme-koopman">
+<body>
   <a class="skip" href="#inhoud">Direct naar inhoud</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -38,65 +40,81 @@
         </svg>
       </a>
       <nav class="navigation" aria-label="Hoofdnavigatie">
-        <a href="index.html" class="nav-persona tone-koopman" aria-current="page">De Koopman</a>
+        <a href="de-koopman.html" class="nav-persona tone-koopman">De Koopman</a>
         <a href="de-wijsneus.html" class="nav-persona tone-wijsneus">De Wijsneus</a>
         <a href="de-blikvanger.html" class="nav-persona tone-blikvanger">De Blikvanger</a>
+        <a href="prijzen.html">Prijzen</a>
         <a href="contact.html" class="button button--outline">Contact</a>
       </nav>
     </div>
   </header>
   <main id="inhoud">
-<section class="wrap hero" aria-labelledby="paginatitel">
-    <div class="hero-copy">
-      <p class="eyebrow">Bestellen en afhalen</p>
-      <h1 id="paginatitel"><span>De</span> <span class="accent">Koopman.</span></h1>
-      <p>De Koopman neemt bestellingen op en meldt afhaalklanten aan. Jouw team verwerkt alles via de systemen die het al gebruikt.</p>
-      <div class="hero-actions">
-        <a class="button" href="contact.html?zuil=koopman">Bespreek je idee</a>
-        <a class="text-link" href="#toepassingen">Bekijk de toepassingen</a>
+    <section class="home-banner" aria-labelledby="paginatitel">
+      <img class="home-banner-photo" src="assets/home-banner.jpg" alt="Een bestelzuil op een dijk langs het water, met een molen verderop." width="1024" height="512">
+      <div class="home-banner-copy">
+        <h1 id="paginatitel"><span>De Verzuiling</span> <span>van Nederland!</span></h1>
+        <p>Bij de verzuiling maken we zelfservice mooi, <span class="is-koopman">fijn</span>, <span class="is-wijsneus">makkelijk</span> en <span class="is-blikvanger">leuk</span>. Met onze zuilen kun je zelf bestellen en afhalen, je weg vinden of een potje flipperen. We bouwen ze voor winkels, beurzen en evenementen.</p>
       </div>
-    </div>
-    <figure class="hero-media">
-      <img src="assets/koopman.webp" alt="Vrijstaande bestelzuil met een verticaal touchscreen op een flesgroene achtergrond" width="1254" height="1254" fetchpriority="high">
-      <figcaption>Conceptbeeld van De Koopman</figcaption>
-    </figure>
-  </section>
-  <section class="wrap section" id="toepassingen" aria-labelledby="toepassingentitel">
-    <div class="intro">
-      <h2 id="toepassingentitel">Eén zuil, twee winkelmomenten.</h2>
-      <p>Geef klanten een vast punt in de winkel om te bestellen of zich te melden voor afhalen. Per locatie bepalen we welke handelingen op het scherm nodig zijn.</p>
-    </div>
-    <ul class="examples">
-      <li><h3>Bestellen</h3><p>De klant bladert door je assortiment en bestelt de juiste maat, kleur of uitvoering. Ook als jullie die variant alleen online op voorraad hebben.</p></li>
-<li><h3>Afhalen</h3><p>De klant meldt zich met een bestelnummer. Je team ziet bij de juiste order dat iemand er is en kan de bestelling meegeven.</p></li>
-    </ul>
-    <article class="case">
+    </section>
+    <section class="wrap home-zuilen" aria-labelledby="smakentitel">
+      <header class="zuilen-head">
+        <h2 id="smakentitel">Zuilen in drie smaken</h2>
+        <p>Zuilen ter verkoop, lering en vermaak. Sedert 2026</p>
+      </header>
+      <div class="zuilen">
+        <a class="zuil tone-koopman" href="de-koopman.html">
+          <figure class="zuil-media">
+            <img src="assets/koopman.webp" alt="Vrijstaande bestelzuil met een verticaal touchscreen op een flesgroene achtergrond" width="1254" height="1254">
+          </figure>
+          <div class="zuil-copy">
+            <p class="eyebrow">Bestellen en afhalen</p>
+            <h3>De Koopman</h3>
+            <p>Neemt bestellingen op en meldt afhaalklanten aan.</p>
+          </div>
+          <span class="zuil-cta"><span>Doe zaken met de koopman</span><svg class="zuil-chevron" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 5l13 9-13 9" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter"/></svg></span>
+        </a>
+        <a class="zuil tone-wijsneus" href="de-wijsneus.html">
+          <figure class="zuil-media">
+            <img src="assets/wijsneus.webp" alt="Informatiezuil met een evenementprogramma en een kleine bonprinter op een blauwpaarse achtergrond" width="1254" height="1254">
+          </figure>
+          <div class="zuil-copy">
+            <p class="eyebrow">Informatie en navigatie</p>
+            <h3>De Wijsneus</h3>
+            <p>Geeft bezoekers antwoord op de plek waar ze het nodig hebben.</p>
+          </div>
+          <span class="zuil-cta"><span>Vraag 't de wijsneus</span><svg class="zuil-chevron" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 5l13 9-13 9" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter"/></svg></span>
+        </a>
+        <a class="zuil tone-blikvanger" href="de-blikvanger.html">
+          <figure class="zuil-media">
+            <img src="assets/blikvanger.webp" alt="Digitale flipperkast met een verlicht speelveld op een gedempt oranjerode achtergrond" width="1254" height="1254">
+          </figure>
+          <div class="zuil-copy">
+            <p class="eyebrow">Entertainment en interactie</p>
+            <h3>De Blikvanger</h3>
+            <p>Brengt energie naar plekken waar mensen langslopen of wachten.</p>
+          </div>
+          <span class="zuil-cta"><span>Speel met de blikvanger</span><svg class="zuil-chevron" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 5l13 9-13 9" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter"/></svg></span>
+        </a>
+      </div>
+    </section>
+    <section class="wrap makers" aria-labelledby="makerstitel">
+      <figure class="makers-photo">
+        <img src="assets/luc-remy.webp" alt="Remy en Luc bij een plattegrondzuil aan de gracht, met grachtenpanden en een fiets op de achtergrond." width="1278" height="887">
+      </figure>
       <div>
-        <p class="eyebrow">Gemaakt voor BBQuality</p>
-        <h2>Meatrix</h2>
+        <h2 id="makerstitel">Wij zijn grootverzuilers.</h2>
+        <p>Wij zijn Remy &amp; Luc. Ooit begonnen als softwareontwikkelaars met een <a href="https://workonthewinkel.nl">specialisatie in e-commerce</a>, inmiddels zijn wij bij die specialisatie ook hardware gaan doen en kunnen wij zelfservice perfect inrichten op hele diverse bedrijfsprocessen. Op naar een sterk verzuild Nederland!</p>
       </div>
-      <p>Voor BBQuality maakten we een bestelzuil met verticaal touchscreen en een beheeromgeving. Bestellingen lopen via dezelfde orderverwerking als de andere verkoopkanalen. De eerste zuil is klaargemaakt voor plaatsing in Bilthoven.</p>
-    </article>
-    <nav class="related" aria-label="Andere zuilen">
-      <a href="de-wijsneus.html" class="tone-wijsneus">
-        <strong>De Wijsneus</strong>
-        <p>Informatie en navigatie</p>
-      </a>
-<a href="de-blikvanger.html" class="tone-blikvanger">
-        <strong>De Blikvanger</strong>
-        <p>Entertainment en interactie</p>
-      </a>
-    </nav>
-  </section>
-  <section class="cta" aria-labelledby="ctatitel">
-    <div class="wrap cta-inner">
-      <div>
-        <h2 id="ctatitel">Waar mag De Koopman aan de slag?</h2>
-        <p>Vertel ons hoe klanten bij jullie bestellen en afhalen.</p>
+    </section>
+    <section class="cta cta--bands" aria-labelledby="ctatitel">
+      <div class="wrap cta-inner">
+        <div>
+          <h2 id="ctatitel">Zuilen is voor jou te laat?</h2>
+          <p>Dacht het niet, vriend. Het is nooit te laat voor een zuil! Vertel ons waar hij komt en wat bezoekers moeten kunnen doen.</p>
+        </div>
+        <a class="button" href="contact.html">Contact opnemen</a>
       </div>
-      <a class="button" href="contact.html?zuil=koopman">Contact opnemen</a>
-    </div>
-  </section>
+    </section>
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
@@ -106,12 +124,13 @@
           <use href="#de-verzuiling-woordmerk"/>
         </svg>
         </a>
-        <p>Grootverzuilers voor winkels en evenementen.</p>
+        <p>© Grootverzuilers voor winkels en evenementen. Sedert 2026</p>
       </div>
       <nav class="footer-nav" aria-label="Footernavigatie">
-        <a href="index.html" class="nav-persona tone-koopman" aria-current="page">De Koopman</a>
+        <a href="de-koopman.html" class="nav-persona tone-koopman">De Koopman</a>
         <a href="de-wijsneus.html" class="nav-persona tone-wijsneus">De Wijsneus</a>
         <a href="de-blikvanger.html" class="nav-persona tone-blikvanger">De Blikvanger</a>
+        <a href="prijzen.html">Prijzen</a>
         <a href="contact.html">Contact</a>
       </nav>
     </div>

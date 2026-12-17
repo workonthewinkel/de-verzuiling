@@ -6,7 +6,9 @@
   <meta name="description" content="De Wijsneus is een gekoppeld informatiesysteem voor winkels en evenementen, met programma’s, productzoekers, plattegronden en routes.">
   <title>De Wijsneus | De Verzuiling</title>
   <link rel="icon" href="assets/beeldmerk.png" type="image/png">
-  <link rel="preload" href="assets/space-grotesk-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
 
 </head>
@@ -38,9 +40,10 @@
         </svg>
       </a>
       <nav class="navigation" aria-label="Hoofdnavigatie">
-        <a href="index.html" class="nav-persona tone-koopman">De Koopman</a>
+        <a href="de-koopman.html" class="nav-persona tone-koopman">De Koopman</a>
         <a href="de-wijsneus.html" class="nav-persona tone-wijsneus" aria-current="page">De Wijsneus</a>
         <a href="de-blikvanger.html" class="nav-persona tone-blikvanger">De Blikvanger</a>
+        <a href="prijzen.html">Prijzen</a>
         <a href="contact.html" class="button button--outline">Contact</a>
       </nav>
     </div>
@@ -48,7 +51,7 @@
   <main id="inhoud">
 <section class="wrap hero" aria-labelledby="paginatitel">
     <div class="hero-copy">
-      <p class="eyebrow">Informatie en navigatie</p>
+      <p class="eyebrow">Vraag het aan</p>
       <h1 id="paginatitel"><span>De</span> <span class="accent">Wijsneus.</span></h1>
       <p>Waar spreekt die ene spreker? In welk gangpad ligt product X? De Wijsneus geeft bezoekers antwoord op de plek waar ze het nodig hebben.</p>
       <div class="hero-actions">
@@ -77,14 +80,48 @@
       </div>
       <p>Samen bepalen we waar je programma, producten en locaties vandaan komen. Vanuit die bron kan elke zuil de informatie tonen die op zijn plek relevant is.</p>
     </article>
-    <nav class="related" aria-label="Andere zuilen">
-      <a href="index.html" class="tone-koopman">
-        <strong>De Koopman</strong>
-        <p>Bestellen en afhalen</p>
+  </section>
+  <section class="offer" aria-labelledby="aanbodtitel">
+    <div class="wrap section">
+      <div class="offer-panel">
+        <h2 id="aanbodtitel">Te koop en te huur.</h2>
+        <p class="offer-lead">De Wijsneus kan blijven staan, of alleen voor de dagen van je evenement. In beide gevallen richten we de zuil in op de vragen die bezoekers daar stellen.</p>
+        <ul class="examples">
+          <li><p class="price"><span class="price-prefix">vanaf</span>€&nbsp;2.995</p><h3>Te koop</h3><p>Ideaal voor grote winkels en eventorganisatoren. Meerdere terminals die met elkaar praten, alles aan te sturen via een centrale server. Software en aankleding kan volledig maatwerk zijn.</p></li>
+          <li><p class="price"><span class="price-prefix">vanaf</span>€&nbsp;195<span class="price-extra">per dag, + €&nbsp;49 per terminal</span></p><h3>Te huur</h3><p>Ideaal voor evenementen. Software is al klaar, maar wordt volledig gestyled naar jullie huisstijl. Vul zelf je relevante informatie in. De aankleding kan volledig maatwerk zijn dankzij magnetische wrappers.</p></li>
+        </ul>
+        <a class="text-link offer-more" href="prijzen.html"><span>Bekijk de prijzen</span><svg class="zuil-chevron" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 5l13 9-13 9" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap other-zuilen">
+    <h2 class="zuil-rows-title">Op zoek naar een ander smaakje?</h2>
+    <nav class="zuil-rows" aria-label="Andere zuilen">
+      <a class="zuil zuil--row tone-koopman" href="de-koopman.html">
+        <figure class="zuil-media">
+          <img src="assets/koopman.webp" alt="Vrijstaande bestelzuil met een verticaal touchscreen op een flesgroene achtergrond" width="1254" height="1254">
+        </figure>
+        <div class="zuil-row-body">
+          <div class="zuil-copy">
+            <p class="eyebrow">Bestellen en afhalen</p>
+            <h3>De Koopman</h3>
+            <p>Neemt bestellingen op en meldt afhaalklanten aan.</p>
+          </div>
+          <span class="zuil-cta"><span>Doe zaken met de koopman</span><svg class="zuil-chevron" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 5l13 9-13 9" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter"/></svg></span>
+        </div>
       </a>
-<a href="de-blikvanger.html" class="tone-blikvanger">
-        <strong>De Blikvanger</strong>
-        <p>Entertainment en interactie</p>
+      <a class="zuil zuil--row tone-blikvanger" href="de-blikvanger.html">
+        <figure class="zuil-media">
+          <img src="assets/blikvanger.webp" alt="Digitale flipperkast met een verlicht speelveld op een gedempt oranjerode achtergrond" width="1254" height="1254">
+        </figure>
+        <div class="zuil-row-body">
+          <div class="zuil-copy">
+            <p class="eyebrow">Entertainment en interactie</p>
+            <h3>De Blikvanger</h3>
+            <p>Brengt energie naar plekken waar mensen langslopen of wachten.</p>
+          </div>
+          <span class="zuil-cta"><span>Speel met de blikvanger</span><svg class="zuil-chevron" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 5l13 9-13 9" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="miter"/></svg></span>
+        </div>
       </a>
     </nav>
   </section>
@@ -106,12 +143,13 @@
           <use href="#de-verzuiling-woordmerk"/>
         </svg>
         </a>
-        <p>Grootverzuilers voor winkels en evenementen.</p>
+        <p>© Grootverzuilers voor winkels en evenementen. Sedert 2026</p>
       </div>
       <nav class="footer-nav" aria-label="Footernavigatie">
-        <a href="index.html" class="nav-persona tone-koopman">De Koopman</a>
+        <a href="de-koopman.html" class="nav-persona tone-koopman">De Koopman</a>
         <a href="de-wijsneus.html" class="nav-persona tone-wijsneus" aria-current="page">De Wijsneus</a>
         <a href="de-blikvanger.html" class="nav-persona tone-blikvanger">De Blikvanger</a>
+        <a href="prijzen.html">Prijzen</a>
         <a href="contact.html">Contact</a>
       </nav>
     </div>

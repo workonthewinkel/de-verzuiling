@@ -1,44 +1,46 @@
 const form = document.querySelector("#contactformulier");
-const address = document.querySelector("#contactadres");
 const topic = form.elements.namedItem("zuil");
-const help = document.querySelector("#mailhulp");
-const status = document.querySelector("#mailstatus");
-const copy = help.querySelector("button");
-const requestedTopic = new URLSearchParams(location.search).get("zuil");
-const topicValue = ["bestellen", "afhalen"].includes(requestedTopic) ? "koopman" : requestedTopic;
+const fields = form.querySelector(".form-fields");
+const success = document.querySelector("#formulierontvangen");
+const status = document.querySelector("#formulierstatus");
+const title = document.querySelector("#formuliertitel");
+const submitButton = form.querySelector("[type=submit]");
+const topics = {
+  koopman: "De Koopman · Bestellen en afhalen",
+  bestellen: "De Koopman · Bestellen en afhalen",
+  afhalen: "De Koopman · Bestellen en afhalen",
+  wijsneus: "De Wijsneus · Informatie en navigatie",
+  blikvanger: "De Blikvanger · Entertainment en interactie",
+  anders: "Een ander idee",
+};
+const requestedTopic = topics[new URLSearchParams(location.search).get("zuil")];
 
-if (Array.from(topic.options).some(option => option.value === topicValue)) {
-  topic.value = topicValue;
+if (requestedTopic) topic.value = requestedTopic;
+
+function showSuccess() {
+  fields.hidden = true;
+  success.hidden = false;
+  title.textContent = "Bericht ontvangen.";
+  title.focus();
 }
 
-function readDraft() {
-  const values = new FormData(form);
-  const subject = `De Verzuiling | ${topic.selectedOptions[0].textContent}`;
-  const signature = [values.get("naam").trim(), values.get("bedrijf").trim()]
-    .filter(Boolean)
-    .join("\r\n");
-  const body = `${values.get("bericht").trim()}\r\n\r\n${signature}`;
-  return { subject, body };
-}
+if (new URLSearchParams(location.search).has("verstuurd")) showSuccess();
 
-form.addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
-  const { subject, body } = readDraft();
-  help.hidden = !navigator.clipboard;
   status.hidden = true;
-  location.href = `${address.href}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});
-
-copy.addEventListener("click", async () => {
-  if (!form.reportValidity()) return;
-  const { body } = readDraft();
-  status.hidden = false;
+  submitButton.disabled = true;
   try {
-    await navigator.clipboard.writeText(body);
-    status.textContent = "Je bericht is gekopieerd.";
+    const response = await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form)).toString(),
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    showSuccess();
   } catch {
-    status.textContent = "Kopiëren is niet gelukt. Selecteer de tekst in het berichtveld om die handmatig te kopiëren.";
+    status.hidden = false;
+    status.textContent = "Versturen lukte niet. Probeer het nog eens.";
+    submitButton.disabled = false;
   }
 });
-
-form.hidden = false;
